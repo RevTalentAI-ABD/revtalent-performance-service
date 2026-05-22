@@ -10,7 +10,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/performance")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
+
 public class PerformanceReviewController {
 
     private final PerformanceReviewService service;

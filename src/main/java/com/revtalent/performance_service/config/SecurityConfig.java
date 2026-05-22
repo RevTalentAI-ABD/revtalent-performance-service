@@ -26,7 +26,6 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/performance/**").permitAll()
                         .requestMatchers("/api/me").permitAll()
                         .anyRequest().authenticated()
                 )
@@ -39,3 +38,4 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 }
+
