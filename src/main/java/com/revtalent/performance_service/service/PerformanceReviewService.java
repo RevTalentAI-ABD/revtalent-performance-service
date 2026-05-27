@@ -19,21 +19,13 @@ public class PerformanceReviewService {
     private final EmployeeClient employeeClient;
 
     public PerformanceReview create(PerformanceReview review) {
-        //  Fetch employee name from employee-service
-        try {
-            EmployeeDTO employee = employeeClient.getEmployeeById(review.getEmployeeId());
-            review.setEmployeeName(employee.getName());
-        } catch (Exception e) {
-            // fallback to whatever was passed
-        }
+        // Fetch employee name from employee-service
+        EmployeeDTO employee = employeeClient.getEmployeeById(review.getEmployeeId());
+        review.setEmployeeName(employee.getName());
 
-        //  Fetch reviewer name from employee-service
-        try {
-            EmployeeDTO reviewer = employeeClient.getEmployeeById(review.getReviewerId());
-            review.setReviewerName(reviewer.getName());
-        } catch (Exception e) {
-            // fallback to whatever was passed
-        }
+        // Fetch reviewer name from employee-service
+        EmployeeDTO reviewer = employeeClient.getEmployeeById(review.getReviewerId());
+        review.setReviewerName(reviewer.getName());
 
         review.setOverallRating(computeAverage(review));
         review.setStatus(review.getStatus() != null ? review.getStatus() : "SUBMITTED");
@@ -45,11 +37,19 @@ public class PerformanceReviewService {
     public PerformanceReview update(String id, PerformanceReview updated) {
         PerformanceReview existing = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Review not found: " + id));
-        updated.setId(id);
-        updated.setCreatedAt(existing.getCreatedAt());
-        updated.setUpdatedAt(LocalDateTime.now());
-        updated.setOverallRating(computeAverage(updated));
-        return repository.save(updated);
+        
+        if (updated.getTechnicalSkills() != null) existing.setTechnicalSkills(updated.getTechnicalSkills());
+        if (updated.getCommunication() != null) existing.setCommunication(updated.getCommunication());
+        if (updated.getTeamwork() != null) existing.setTeamwork(updated.getTeamwork());
+        if (updated.getProblemSolving() != null) existing.setProblemSolving(updated.getProblemSolving());
+        if (updated.getLeadership() != null) existing.setLeadership(updated.getLeadership());
+        if (updated.getPunctuality() != null) existing.setPunctuality(updated.getPunctuality());
+        if (updated.getManagerComments() != null) existing.setManagerComments(updated.getManagerComments());
+        if (updated.getStatus() != null) existing.setStatus(updated.getStatus());
+        
+        existing.setUpdatedAt(LocalDateTime.now());
+        existing.setOverallRating(computeAverage(existing));
+        return repository.save(existing);
     }
 
     public List<PerformanceReview> getByEmployee(Long employeeId) {
