@@ -4,7 +4,7 @@ The **Performance Service** facilitates review cycles, peer/manager evaluations,
 
 ---
 
-## 🔄 Appraisal & Evaluation Workflow
+## Appraisal & Evaluation Workflow
 
 The performance appraisal process utilizes synchronous inter-service communication via Feign Clients and document updates in MongoDB:
 
@@ -50,7 +50,7 @@ sequenceDiagram
 
 ---
 
-## 🛠️ Dependencies Added
+## Dependencies Added
 
 The following packages are declared in this service's `pom.xml`:
 
